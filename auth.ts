@@ -142,6 +142,15 @@ export const { handlers, auth } = NextAuth({
       const signupUniversityId = cookieStore.get("musha_signup_university")?.value;
       const signupSchoolEmail = cookieStore.get("musha_signup_school_email")?.value;
       const signupVerificationMethod = cookieStore.get("musha_signup_verification_method")?.value;
+      const signupGender = cookieStore.get("musha_signup_gender")?.value;
+      const signupAge = cookieStore.get("musha_signup_age")?.value;
+      const signupCountry = cookieStore.get("musha_signup_country")?.value?.trim().slice(0, 80) || null;
+      const signupDemographicsConsent = cookieStore.get("musha_signup_demographics_consent")?.value === "true";
+      const allowedSignupGenders = ["WOMAN", "MAN", "NON_BINARY", "ANOTHER_IDENTITY"] as const;
+      const allowedSignupAgeRanges = ["AGE_13_17", "AGE_18_24", "AGE_25_34", "AGE_35_44", "AGE_45_54", "AGE_55_64", "AGE_65_PLUS"] as const;
+      const genderForAnalytics = allowedSignupGenders.find((value) => value === signupGender) ?? null;
+      const ageRangeForAnalytics = allowedSignupAgeRanges.find((value) => value === signupAge) ?? null;
+      const canSaveDemographics = signupDemographicsConsent;
 
       /*
        * IMPORTANT:
@@ -186,7 +195,15 @@ export const { handlers, auth } = NextAuth({
 
           verified: false,
           ...(signupRole === "STUDENT" ? {
-            studentProfile: { create: { universityId: signupUniversityId } },
+            studentProfile: {
+              create: {
+                universityId: signupUniversityId,
+                genderForAnalytics: canSaveDemographics ? genderForAnalytics : null,
+                ageRangeForAnalytics: canSaveDemographics ? ageRangeForAnalytics : null,
+                country: canSaveDemographics ? signupCountry : null,
+                demographicsAnalyticsConsent: canSaveDemographics,
+              },
+            },
             studentVerification: { create: { method: signupVerificationMethod === "STUDENT_CARD" ? "STUDENT_CARD" : "SCHOOL_EMAIL", schoolEmail: signupSchoolEmail || null } },
           } : {}),
           notifications: {

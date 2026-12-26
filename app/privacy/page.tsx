@@ -58,7 +58,8 @@ const sections = [
           <li>
             <strong>Student information:</strong> accommodation preferences,
             university-related information, and profile details you choose to
-            provide.
+            provide. Students may optionally share their country, age range,
+            and gender for aggregated housing analytics, with separate consent.
           </li>
 
           <li>
@@ -115,6 +116,10 @@ const sections = [
             Detect abuse, investigate suspicious activity, and protect users.
           </li>
           <li>Maintain, troubleshoot, and improve the platform.</li>
+          <li>
+            Produce aggregated student housing insights from country, age-range,
+            and gender answers only when students separately opt in.
+          </li>
           <li>Meet applicable legal and regulatory obligations.</li>
         </ul>
 
@@ -177,6 +182,14 @@ const sections = [
             <strong>Between students and landlords:</strong> information
             necessary to facilitate accommodation enquiries and viewing
             requests may be shared with the relevant party.
+          </li>
+
+          <li>
+            <strong>Aggregated analytics:</strong> landlords may see country,
+            age-range, and gender summaries for listing viewers who opted in.
+            Results are shown only after at least 10 students opt in, and any
+            group with fewer than 5 viewers is hidden. Individual answers are
+            not shown to landlords.
           </li>
 
           <li>

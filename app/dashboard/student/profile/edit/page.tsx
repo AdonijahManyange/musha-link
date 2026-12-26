@@ -20,6 +20,9 @@ type StudentProfile = {
   country: string | null;
   profilePhotoUrl: string | null;
   bio: string | null;
+  genderForAnalytics: string | null;
+  ageRangeForAnalytics: string | null;
+  demographicsAnalyticsConsent: boolean;
 };
 
 type User = {
@@ -41,6 +44,9 @@ export default function StudentProfileEditPage() {
   const [province, setProvince] = useState("");
   const [country, setCountry] = useState("");
   const [bio, setBio] = useState("");
+  const [genderForAnalytics, setGenderForAnalytics] = useState("");
+  const [ageRangeForAnalytics, setAgeRangeForAnalytics] = useState("");
+  const [demographicsAnalyticsConsent, setDemographicsAnalyticsConsent] = useState(false);
   const [profilePhotoUrl, setProfilePhotoUrl] = useState("");
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -120,6 +126,9 @@ export default function StudentProfileEditPage() {
         setBio(
           currentUser.studentProfile?.bio || ""
         );
+        setGenderForAnalytics(currentUser.studentProfile?.genderForAnalytics || "");
+        setAgeRangeForAnalytics(currentUser.studentProfile?.ageRangeForAnalytics || "");
+        setDemographicsAnalyticsConsent(currentUser.studentProfile?.demographicsAnalyticsConsent || false);
         
         setProfilePhotoUrl(
           currentUser.studentProfile?.profilePhotoUrl || ""
@@ -259,6 +268,9 @@ export default function StudentProfileEditPage() {
           province,
           country,
           bio,
+          genderForAnalytics,
+          ageRangeForAnalytics,
+          demographicsAnalyticsConsent,
         }),
       });
 
@@ -499,6 +511,42 @@ export default function StudentProfileEditPage() {
               </div>
 
             </div>
+          </section>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Privacy &amp; analytics</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">These optional answers are used only for group-level student housing analytics. They are not shown to landlords on your profile. Results appear only when at least 10 students have opted in.</p>
+            <label htmlFor="profile-age" className="mt-5 block text-sm font-medium text-slate-700 dark:text-slate-200">Age range (optional)</label>
+            <select id="profile-age" value={ageRangeForAnalytics} onChange={(event) => setAgeRangeForAnalytics(event.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-950 dark:text-white">
+              <option value="">Skip this question</option>
+              <option value="AGE_13_17">13–17 years</option><option value="AGE_18_24">18–24 years</option><option value="AGE_25_34">25–34 years</option><option value="AGE_35_44">35–44 years</option><option value="AGE_45_54">45–54 years</option><option value="AGE_55_64">55–64 years</option><option value="AGE_65_PLUS">65+ years</option>
+            </select>
+            <label htmlFor="profile-gender" className="mt-5 block text-sm font-medium text-slate-700 dark:text-slate-200">Gender (optional)</label>
+            <select
+              id="profile-gender"
+              value={genderForAnalytics}
+              onChange={(event) => {
+                setGenderForAnalytics(event.target.value);
+                if (!event.target.value || event.target.value === "PREFER_NOT_TO_SAY") setDemographicsAnalyticsConsent(false);
+              }}
+              className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900 dark:border-slate-600 dark:bg-slate-950 dark:text-white"
+            >
+              <option value="">Skip this question</option>
+              <option value="WOMAN">Woman</option>
+              <option value="MAN">Man</option>
+              <option value="NON_BINARY">Non-binary</option>
+              <option value="ANOTHER_IDENTITY">Another identity</option>
+              <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+            </select>
+            <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-slate-700 dark:text-slate-200">
+              <input
+                type="checkbox"
+                checked={demographicsAnalyticsConsent}
+                onChange={(event) => setDemographicsAnalyticsConsent(event.target.checked)}
+                className="mt-1"
+              />
+              <span>I agree to include any answers I provide here, including my country, in aggregated student housing analytics. Uncheck this to remove them from future analytics.</span>
+            </label>
           </section>
 
           {/* ================================================== */}

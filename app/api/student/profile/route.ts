@@ -43,6 +43,9 @@ export async function GET() {
             country: true,
             profilePhotoUrl: true,
             bio: true,
+          genderForAnalytics: true,
+          ageRangeForAnalytics: true,
+          demographicsAnalyticsConsent: true,
           },
         },
       },
@@ -147,6 +150,22 @@ export async function PATCH(request: Request) {
       typeof body.bio === "string"
         ? body.bio.trim()
         : "";
+    const hasDemographicsUpdate = typeof body.demographicsAnalyticsConsent === "boolean";
+    const allowedGenderValues = ["WOMAN", "MAN", "NON_BINARY", "ANOTHER_IDENTITY", "PREFER_NOT_TO_SAY"];
+    const allowedAgeRanges = ["AGE_13_17", "AGE_18_24", "AGE_25_34", "AGE_35_44", "AGE_45_54", "AGE_55_64", "AGE_65_PLUS"];
+    if (hasDemographicsUpdate && body.demographicsAnalyticsConsent && body.genderForAnalytics && !allowedGenderValues.includes(body.genderForAnalytics)) {
+      return NextResponse.json({ error: "Choose a valid gender option." }, { status: 400 });
+    }
+    if (hasDemographicsUpdate && body.demographicsAnalyticsConsent && body.ageRangeForAnalytics && !allowedAgeRanges.includes(body.ageRangeForAnalytics)) {
+      return NextResponse.json({ error: "Choose a valid age range." }, { status: 400 });
+    }
+    const demographicsData = hasDemographicsUpdate
+      ? {
+          genderForAnalytics: body.demographicsAnalyticsConsent && allowedGenderValues.includes(body.genderForAnalytics) && body.genderForAnalytics !== "PREFER_NOT_TO_SAY" ? body.genderForAnalytics : null,
+          ageRangeForAnalytics: body.demographicsAnalyticsConsent && allowedAgeRanges.includes(body.ageRangeForAnalytics) ? body.ageRangeForAnalytics : null,
+          demographicsAnalyticsConsent: body.demographicsAnalyticsConsent,
+        }
+      : {};
 
     if (!name) {
       return NextResponse.json(
@@ -192,6 +211,7 @@ export async function PATCH(request: Request) {
               province: province || null,
               country: country || null,
               bio: bio || null,
+              ...demographicsData,
             },
 
             update: {
@@ -201,6 +221,7 @@ export async function PATCH(request: Request) {
               province: province || null,
               country: country || null,
               bio: bio || null,
+              ...demographicsData,
             },
           },
         },
@@ -229,6 +250,9 @@ export async function PATCH(request: Request) {
             country: true,
             profilePhotoUrl: true,
             bio: true,
+            genderForAnalytics: true,
+            ageRangeForAnalytics: true,
+            demographicsAnalyticsConsent: true,
           },
         },
       },

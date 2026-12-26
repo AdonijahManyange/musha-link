@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -60,6 +61,7 @@ export default function BrowseContent() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [authRequired, setAuthRequired] = useState(false);
 
   const [sort, setSort] = useState("recommended");
 
@@ -86,6 +88,7 @@ export default function BrowseContent() {
       try {
         setLoading(true);
         setError("");
+        setAuthRequired(false);
 
         const response = await fetch(
           `/api/listings?status=PUBLISHED${
@@ -99,6 +102,12 @@ export default function BrowseContent() {
         );
 
         const data = await response.json();
+
+        if (response.status === 401) {
+          setAuthRequired(true);
+          setListings([]);
+          return;
+        }
 
         if (!response.ok) {
           throw new Error(
@@ -123,7 +132,11 @@ export default function BrowseContent() {
       } catch (err) {
         console.error("Failed to load browse listings:", err);
 
-        setError("Unable to load accommodation listings.");
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load accommodation listings."
+        );
         setListings([]);
       } finally {
         setLoading(false);
@@ -309,6 +322,8 @@ export default function BrowseContent() {
       };
     }
   );
+  const callbackUrl = `/browse${searchParams.toString() ? `?${searchParams.toString()}` : ""}`;
+  const encodedCallbackUrl = encodeURIComponent(callbackUrl);
 
   useAnalyticsEffect(() => {
     if (typeof window === "undefined" || listingCards.length === 0) return;
@@ -433,7 +448,11 @@ export default function BrowseContent() {
           <h2 className="text-2xl font-bold text-slate-900">
             {loading
               ? "Loading listings..."
-              : `${sortedListings.length} Listings Found`}
+              : authRequired
+                ? "Sign in to browse listings"
+                : error
+                  ? "Listings unavailable"
+                  : `${sortedListings.length} Listings Found`}
           </h2>
 
           <div className="flex items-center gap-3">
@@ -501,7 +520,21 @@ export default function BrowseContent() {
             ERROR
         ====================================================== */}
 
-        {error && (
+        {authRequired && (
+          <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900" role="alert">
+            <p>Create an account or log in to browse accommodation listings.</p>
+            <div className="mt-3 flex flex-wrap gap-4 font-semibold">
+              <Link href={`/auth/login?callbackUrl=${encodedCallbackUrl}`} className="underline">
+                Log in
+              </Link>
+              <Link href={`/auth/signup?callbackUrl=${encodedCallbackUrl}`} className="underline">
+                Sign up
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {error && !authRequired && (
           <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-700">
             {error}
           </div>
@@ -531,6 +564,7 @@ export default function BrowseContent() {
         ====================================================== */}
 
         {!loading &&
+          !authRequired &&
           !error &&
           listingCards.length > 0 && (
             <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
@@ -574,6 +608,7 @@ export default function BrowseContent() {
         ====================================================== */}
 
         {!loading &&
+          !authRequired &&
           !error &&
           listingCards.length === 0 && (
             <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center">
@@ -587,7 +622,7 @@ export default function BrowseContent() {
               </h3>
 
               <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-                We couldn't find accommodation
+                We couldn&apos;t find accommodation
                 matching your current filters.
                 Try adjusting your search.
               </p>

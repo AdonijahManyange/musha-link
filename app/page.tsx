@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Hero from "@/components/home/Hero";
 import TrustSection from "@/components/home/TrustSection";
 import FeaturedListings from "@/components/home/FeaturedListings";
@@ -37,6 +38,19 @@ export default function Home() {
       <Universities />
       <StudentAccommodation />
       <Partners />
+      <section
+        aria-label="Thank you to our new sign-ups"
+        className="border-t border-border bg-background px-6 py-12 sm:py-16"
+      >
+        <Image
+          src="/images/thank-you-new-signups.png"
+          alt="Thank you to all our new sign-ups. Landlords are encouraged to complete identity verification and upload a water bill and electricity bill to complete property verification."
+          width={1254}
+          height={1254}
+          sizes="(max-width: 768px) 100vw, 768px"
+          className="mx-auto h-auto w-full max-w-3xl rounded-xl shadow-lg"
+        />
+      </section>
     </>
   </PublicSiteLayout>
 );

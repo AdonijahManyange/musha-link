@@ -28,6 +28,10 @@ export default function SignupPage() {
   const [schoolEmail, setSchoolEmail] = useState("");
   const [useStudentCard, setUseStudentCard] = useState(false);
   const [studentSetupComplete, setStudentSetupComplete] = useState(false);
+  const [genderForAnalytics, setGenderForAnalytics] = useState("");
+  const [ageRangeForAnalytics, setAgeRangeForAnalytics] = useState("");
+  const [demographicsAnalyticsConsent, setDemographicsAnalyticsConsent] = useState(false);
+  const [countryForAnalytics, setCountryForAnalytics] = useState("");
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -76,6 +80,10 @@ export default function SignupPage() {
           universityId: role === "STUDENT" ? universityId : undefined,
           schoolEmail: role === "STUDENT" ? schoolEmail.trim() : undefined,
           verificationMethod: role === "STUDENT" ? (useStudentCard ? "STUDENT_CARD" : "SCHOOL_EMAIL") : undefined,
+          genderForAnalytics: role === "STUDENT" ? genderForAnalytics : undefined,
+          ageRangeForAnalytics: role === "STUDENT" ? ageRangeForAnalytics : undefined,
+          countryForAnalytics: role === "STUDENT" ? countryForAnalytics : undefined,
+          demographicsAnalyticsConsent: role === "STUDENT" ? demographicsAnalyticsConsent : undefined,
         }),
       });
 
@@ -115,6 +123,10 @@ export default function SignupPage() {
           universityId: role === "STUDENT" ? universityId : undefined,
           schoolEmail: role === "STUDENT" ? schoolEmail.trim() : undefined,
           verificationMethod: role === "STUDENT" ? (useStudentCard ? "STUDENT_CARD" : "SCHOOL_EMAIL") : undefined,
+          genderForAnalytics: role === "STUDENT" ? genderForAnalytics : undefined,
+          ageRangeForAnalytics: role === "STUDENT" ? ageRangeForAnalytics : undefined,
+          countryForAnalytics: role === "STUDENT" ? countryForAnalytics : undefined,
+          demographicsAnalyticsConsent: role === "STUDENT" ? demographicsAnalyticsConsent : undefined,
         }),
       });
 
@@ -243,6 +255,46 @@ export default function SignupPage() {
               <input type="checkbox" checked={useStudentCard} onChange={(event) => setUseStudentCard(event.target.checked)} className="mt-1" />
               <span><strong className="block">I can&apos;t use a school email</strong>Submit a current student card for manual review after signup. You can still try email verification later.</span>
             </label>
+            <div className="space-y-3 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <div>
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Optional audience insights</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">These answers help create aggregated housing insights from listing views. You can skip them or change your choice later.</p>
+              </div>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-200" htmlFor="signup-country">Country you live in</label>
+              <input id="signup-country" value={countryForAnalytics} onChange={(event) => setCountryForAnalytics(event.target.value)} maxLength={80} placeholder="e.g. Zimbabwe" className="w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-200" htmlFor="signup-age">Age range</label>
+              <select id="signup-age" value={ageRangeForAnalytics} onChange={(event) => setAgeRangeForAnalytics(event.target.value)} className="w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                <option value="">Skip this question</option>
+                <option value="AGE_13_17">13–17 years</option><option value="AGE_18_24">18–24 years</option><option value="AGE_25_34">25–34 years</option><option value="AGE_35_44">35–44 years</option><option value="AGE_45_54">45–54 years</option><option value="AGE_55_64">55–64 years</option><option value="AGE_65_PLUS">65+ years</option>
+              </select>
+              <label className="block text-sm font-medium text-slate-700 dark:text-slate-200" htmlFor="signup-gender">Gender</label>
+              <select
+                id="signup-gender"
+                value={genderForAnalytics}
+                onChange={(event) => {
+                  setGenderForAnalytics(event.target.value);
+                  if (!event.target.value || event.target.value === "PREFER_NOT_TO_SAY") setDemographicsAnalyticsConsent(false);
+                }}
+                className="w-full rounded-xl border border-slate-300 bg-white p-3 text-slate-900 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
+              >
+                <option value="">Skip this question</option>
+                <option value="WOMAN">Woman</option>
+                <option value="MAN">Man</option>
+                <option value="NON_BINARY">Non-binary</option>
+                <option value="ANOTHER_IDENTITY">Another identity</option>
+                <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+              </select>
+              <label className="flex cursor-pointer items-start gap-3 text-sm text-slate-700 dark:text-slate-200">
+                <input
+                  type="checkbox"
+                  checked={demographicsAnalyticsConsent}
+                  onChange={(event) => setDemographicsAnalyticsConsent(event.target.checked)}
+                  className="mt-1"
+                />
+                <span>I agree to include any answers I provide here in aggregated student housing analytics.</span>
+              </label>
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">Your answers are not shown on your profile. Results are grouped and only shown when at least 10 students have opted in.</p>
+            </div>
             <button type="button" disabled={!universityId || (!useStudentCard && !schoolEmail.trim())} onClick={() => setStudentSetupComplete(true)} className="w-full rounded-xl bg-brand-blue py-4 font-semibold text-white disabled:opacity-50">Continue</button>
           </div>
         )}

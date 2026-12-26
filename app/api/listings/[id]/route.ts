@@ -696,6 +696,7 @@ export async function PATCH(
           data: {
             status: "PUBLISHED",
             isActive: true,
+            publishedAt: listing.publishedAt ?? new Date(),
           },
         });
 

@@ -60,6 +60,9 @@ model StudentProfile {
   id              String      @id @default(cuid())
   userId          String      @unique
   universityId    String?
+  genderForAnalytics StudentGenderForAnalytics?
+  ageRangeForAnalytics StudentAgeRange?
+  demographicsAnalyticsConsent Boolean @default(false)
   phone           String?
   city            String?
   province        String?
@@ -72,6 +75,7 @@ model StudentProfile {
   user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([universityId])
+  @@index([demographicsAnalyticsConsent])
 }
 
 model StudentVerification {
@@ -162,6 +166,7 @@ model University {
 model Listing {
   id                     String               @id @default(cuid())
   createdAt              DateTime             @default(now())
+  publishedAt            DateTime?
   updatedAt              DateTime             @updatedAt
   landlordId             String
   title                  String
@@ -229,6 +234,24 @@ enum ListingAnalyticsEventType {
   VIEW
   ENQUIRY
   VIEWING_REQUEST
+}
+
+enum StudentGenderForAnalytics {
+  WOMAN
+  MAN
+  NON_BINARY
+  ANOTHER_IDENTITY
+  PREFER_NOT_TO_SAY
+}
+
+enum StudentAgeRange {
+  AGE_13_17
+  AGE_18_24
+  AGE_25_34
+  AGE_35_44
+  AGE_45_54
+  AGE_55_64
+  AGE_65_PLUS
 }
 
 model ListingAmenity {
