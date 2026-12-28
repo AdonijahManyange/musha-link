@@ -9,6 +9,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import ListingCard from "@/components/listing/ListingCard";
 import BrowseFilters from "@/components/browse/BrowseFilters";
 import { useEffect as useAnalyticsEffect } from "react";
+import {
+  getAnalyticsVisitorKey,
+  hasAnalyticsConsent,
+  subscribeToAnalyticsConsentChanges,
+} from "@/lib/analyticsConsent";
 
 const BrowseMap = dynamic(
   () => import("./BrowseMap"),
@@ -331,28 +336,30 @@ export default function BrowseContent() {
   const encodedCallbackUrl = encodeURIComponent(callbackUrl);
 
   useAnalyticsEffect(() => {
-    if (typeof window === "undefined" || listingCards.length === 0) return;
-    const storageKey = "musha-analytics-visitor";
-    const createVisitorKey = () =>
-      typeof window.crypto.randomUUID === "function"
-        ? window.crypto.randomUUID()
-        : `visitor-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-    let visitorKey: string;
-    try {
-      visitorKey = window.localStorage.getItem(storageKey) ?? "";
-      if (!visitorKey) {
-        visitorKey = createVisitorKey();
-        window.localStorage.setItem(storageKey, visitorKey);
-      }
-    } catch {
-      visitorKey = createVisitorKey();
-    }
-    void fetch("/api/analytics/listings/impressions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ visitorKey, listingIds: listingCards.map((item) => item.id) }),
-      keepalive: true,
-    });
+    if (listingCards.length === 0) return;
+
+    const sendImpressions = () => {
+      if (!hasAnalyticsConsent()) return;
+
+      void fetch("/api/analytics/listings/impressions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          visitorKey: getAnalyticsVisitorKey(),
+          listingIds: listingCards.map((item) => item.id),
+        }),
+        keepalive: true,
+      }).then((response) => {
+        if (!response.ok) {
+          console.error("Listing impressions request failed:", response.status);
+        }
+      }).catch((error) => {
+        console.error("Listing impressions request could not be sent:", error);
+      });
+    };
+
+    sendImpressions();
+    return subscribeToAnalyticsConsentChanges(sendImpressions);
   }, [listingCards.map((item) => item.id).join(",")]);
 
   return (

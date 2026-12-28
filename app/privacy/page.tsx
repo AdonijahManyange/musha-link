@@ -284,14 +284,17 @@ const sections = [
         <p>
           MushaLink may use cookies or similar technologies that are necessary
           for functions such as authentication, session management, security,
-          and remembering user preferences.
+          and remembering user preferences. These essential technologies are
+          used to provide features you request.
         </p>
 
         <p>
-          The use of optional analytics, advertising, or tracking technologies
-          should be disclosed separately where applicable. This policy does
-          not represent that MushaLink uses any particular advertising or
-          analytics service unless that service is actually enabled.
+          With your choice, MushaLink may use local browser storage for
+          first-party listing analytics, such as counting listing views and
+          browse impressions. Optional analytics are off until you accept
+          them. You can accept or reject optional analytics, or change your
+          choice later using Cookie settings in the site footer. MushaLink does
+          not use third-party advertising cookies.
         </p>
       </>
     ),

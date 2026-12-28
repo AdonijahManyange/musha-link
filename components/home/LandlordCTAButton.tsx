@@ -25,7 +25,7 @@ export default function LandlordCTAButton({
     return (
       <Link
         href="/dashboard/landlord"
-        className="mt-10 inline-flex items-center justify-center gap-3 rounded-xl bg-slate-950 px-8 py-4 text-lg font-bold text-blue-300 shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
+        className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-slate-950 px-8 py-4 text-lg font-bold text-blue-300 shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
       >
         List Your Property
         <ArrowRight size={20} />
@@ -38,7 +38,7 @@ export default function LandlordCTAButton({
       <button
         type="button"
         onClick={() => setShowMessage(true)}
-        className="mt-10 inline-flex items-center justify-center gap-3 rounded-xl bg-slate-950 px-8 py-4 text-lg font-bold text-blue-300 shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
+        className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-slate-950 px-8 py-4 text-lg font-bold text-blue-300 shadow-lg transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
       >
         List Your Property
         <ArrowRight size={20} />

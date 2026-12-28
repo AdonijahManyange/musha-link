@@ -8,14 +8,12 @@ import StudentAccommodation from "@/components/home/StudentAccommodation";
 import EnableNotifications from "@/components/EnableNotifications";
 import PublicSiteLayout from "@/components/layout/PublicSiteLayout";
 import Partners from "@/components/home/Partners";
-import LimitedTimePromotion from "@/components/LimitedTimePromotion";
 
 export default function Home() {
   return (
   <PublicSiteLayout>
     <>
       <Hero />
-      <LimitedTimePromotion />
 
       {/* Browser notification opt-in */}
       <div className="bg-slate-50 px-4 py-6">

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import LimitedTimePromotion from "@/components/LimitedTimePromotion";
 
 export default function PricingPage() {
   return (
@@ -22,8 +21,6 @@ export default function PricingPage() {
           </p>
         </div>
       </section>
-
-      <LimitedTimePromotion />
 
       {/* MISSION */}
       <section className="border-b border-border bg-surface">

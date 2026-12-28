@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsButton from "@/components/layout/CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -101,6 +102,10 @@ export default function Footer() {
                 >
                   Privacy Policy
                 </Link>
+              </li>
+
+              <li>
+                <CookieSettingsButton />
               </li>
 
               <li>

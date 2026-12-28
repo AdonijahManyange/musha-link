@@ -8,6 +8,7 @@ import {
   ArrowRight,
   Sparkles,
   BarChart3,
+  PlayCircle,
 } from "lucide-react";
 import EnableNotifications from "@/components/EnableNotifications";
 
@@ -128,6 +129,23 @@ export default async function LandlordDashboard() {
             </div>
             <Link href="/dashboard/landlord/analytics" className={primaryButtonClass}>
               View Analytics
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className={cardClass}>
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-brand-blue dark:bg-blue-950/40 dark:text-blue-300">
+                <PlayCircle size={22} />
+              </div>
+              <h2 className={`${headingClass} mt-4`}>Landlord Setup Guide</h2>
+              <p className={descriptionClass}>
+                Watch a walkthrough of account setup, verification, and creating
+                your accommodation listings.
+              </p>
+            </div>
+            <Link href="/landlord-guide" className={primaryButtonClass}>
+              Watch Guide
               <ArrowRight size={17} />
             </Link>
           </div>

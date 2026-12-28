@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { PlayCircle } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import LandlordCTAButton from "./LandlordCTAButton";
 
@@ -41,10 +43,20 @@ export default async function LandlordCTA() {
 
           </div>
 
-          <LandlordCTAButton
-            isLandlord={isLandlord}
-            isSignedIn={isSignedIn}
-          />
+          <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <LandlordCTAButton
+              isLandlord={isLandlord}
+              isSignedIn={isSignedIn}
+            />
+
+            <Link
+              href="/landlord-guide"
+              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl border border-amber-200 bg-amber-300 px-6 py-4 text-base font-bold text-[#0f172a] shadow-lg transition hover:-translate-y-0.5 hover:bg-amber-200 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-900"
+            >
+              <PlayCircle size={20} aria-hidden="true" />
+              Watch Setup Video
+            </Link>
+          </div>
 
         </div>
 
