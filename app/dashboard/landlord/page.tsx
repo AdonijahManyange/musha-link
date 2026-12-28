@@ -9,6 +9,7 @@ import {
   Sparkles,
   BarChart3,
 } from "lucide-react";
+import EnableNotifications from "@/components/EnableNotifications";
 
 export default async function LandlordDashboard() {
   const user = await getCurrentUser();
@@ -326,6 +327,27 @@ export default async function LandlordDashboard() {
               View Messages
               <ArrowRight size={17} />
             </Link>
+          </div>
+
+          {/* ================================================== */}
+          {/* MESSAGE ALERTS */}
+          {/* ================================================== */}
+
+          <div className={cardClass}>
+            <div>
+              <h2 className={headingClass}>
+                Message Notifications
+              </h2>
+
+              <p className={descriptionClass}>
+                Get browser alerts when students message you, even when
+                MushaLink is not open in the current tab.
+              </p>
+            </div>
+
+            <div className="mt-6">
+              <EnableNotifications />
+            </div>
           </div>
 
           {/* ================================================== */}

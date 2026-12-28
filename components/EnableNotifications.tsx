@@ -192,7 +192,7 @@ export default function EnableNotifications() {
         setStatus("ready");
 
         setMessage(
-          "Browser notifications are enabled and your subscription is saved."
+          "You can receive browser alerts for new messages and viewing requests on this device."
         );
       } catch (error) {
         console.error(
@@ -271,7 +271,7 @@ export default function EnableNotifications() {
           </p>
 
           <p className="mt-1 text-xs text-emerald-700">
-            Your notification subscription is saved.
+            New messages and viewing requests can alert you on this device.
           </p>
 
           <button
