@@ -1,9 +1,13 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { comparePassword } from "@/lib/hash";
+
+class SuspendedAccountSignin extends CredentialsSignin {
+  code = "account-suspended";
+}
 
 export const { handlers, auth } = NextAuth({
   secret: process.env.AUTH_SECRET,
@@ -75,6 +79,10 @@ export const { handlers, auth } = NextAuth({
           return null;
         }
 
+        if (user.accountStatus !== "ACTIVE") {
+          throw new SuspendedAccountSignin();
+        }
+
         return {
           id: user.id,
           name: user.name,
@@ -122,11 +130,16 @@ export const { handlers, auth } = NextAuth({
           where: {
             email,
           },
+          select: {
+            accountStatus: true,
+          },
         });
 
       // Existing account → allow normal login.
       if (existingUser) {
-        return true;
+        return existingUser.accountStatus === "ACTIVE"
+          ? true
+          : "/auth/login?error=account-suspended";
       }
 
       // --------------------------------------------------------

@@ -4,6 +4,7 @@ import type { Listing } from "@/types/listing";
 import { getAmenityIcon } from "@/lib/amenityIcons";
 import FavoriteButton from "@/components/shared/FavoriteButton";
 import { MapPin } from "lucide-react";
+import { formatListingAvailability } from "@/lib/listingAvailability";
 
 type ListingCardProps = {
   listing: Listing;
@@ -32,6 +33,10 @@ export default function ListingCard({
         maximumFractionDigits: 1,
       })} km from ${listing.university}`
     : null;
+  const formattedAvailability = formatListingAvailability(
+    listing.availabilityOption,
+    listing.spacesAvailable
+  );
 
   return (
     <div
@@ -152,6 +157,18 @@ export default function ListingCard({
         >
           {listing.suburb}, {listing.city}
         </p>
+
+        {formattedAvailability && (
+          <p
+            className={`mt-2 inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${
+              listing.availabilityOption === "FULLY_BOOKED"
+                ? "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300"
+                : "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
+            }`}
+          >
+            {formattedAvailability}
+          </p>
+        )}
 
         {/* DISTANCE TO UNIVERSITY */}
         {formattedDistance && (

@@ -34,6 +34,8 @@ export default async function FeaturedListings() {
       suburb: listing.suburb ?? "",
       city: listing.city,
       roomType: listing.roomType,
+      availabilityOption: listing.availabilityOption,
+      spacesAvailable: listing.spacesAvailable,
       price: listing.monthlyRent,
       images: coverPhoto
         ? [coverPhoto.url]

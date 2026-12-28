@@ -1,15 +1,15 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import BrowseContent from "./BrowseContent";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/auth";
 
 export default async function BrowsePage({
   searchParams,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const session = await auth();
-  if (!session?.user) {
+  const user = await getCurrentUser();
+  if (!user) {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(await searchParams)) {
       if (typeof value === "string") {

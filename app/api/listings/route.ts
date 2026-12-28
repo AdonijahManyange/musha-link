@@ -12,6 +12,7 @@ import {
   WaterSource,
 } from "@/generated/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { normalizeListingAvailability } from "@/lib/listingAvailability";
 
 // ============================================================
 // GEOCODING
@@ -363,6 +364,8 @@ export async function GET(request: Request) {
           monthlyRent: true,
           roomType: true,
           genderPreference: true,
+          availabilityOption: true,
+          spacesAvailable: true,
           propertyType: true,
 
           depositRequired: true,
@@ -464,6 +467,8 @@ export async function GET(request: Request) {
           monthlyRent: true,
           roomType: true,
           genderPreference: true,
+          availabilityOption: true,
+          spacesAvailable: true,
           propertyType: true,
 
           depositRequired: true,
@@ -747,12 +752,27 @@ export async function POST(request: Request) {
       solarBackupCapacity,
       roomType,
       genderPreference,
+      availabilityOption,
+      spacesAvailable,
       universityId,
       description,
     } = body;
 
     const isDraftSave =
       saveAsDraft === true;
+
+    const normalizedAvailability = normalizeListingAvailability(
+      availabilityOption,
+      spacesAvailable,
+      !isDraftSave
+    );
+
+    if (!normalizedAvailability.valid) {
+      return NextResponse.json(
+        { error: normalizedAvailability.error },
+        { status: 400 }
+      );
+    }
 
     // ==========================================================
     // CLEAN ADDRESS VALUES
@@ -1232,6 +1252,12 @@ export async function POST(request: Request) {
 
           genderPreference:
             parsedGenderPreference,
+
+          availabilityOption:
+            normalizedAvailability.availabilityOption,
+
+          spacesAvailable:
+            normalizedAvailability.spacesAvailable,
 
           // ----------------------------------------------------
           // STATUS

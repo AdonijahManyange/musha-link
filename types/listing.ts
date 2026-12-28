@@ -12,6 +12,8 @@ export type Listing = {
   suburb: string;
   city: string;
   roomType: string;
+  availabilityOption?: string | null;
+  spacesAvailable?: number | null;
   price: number;
   images: string[];
   description: string;

@@ -13,6 +13,7 @@ import ContactLandlordButton from "@/components/ContactLandlordButton";
 import DatabaseListingActions from "@/components/listing/DatabaseListingActions";
 import TrackListingEvent from "@/components/listing/TrackListingEvent";
 import { getCurrentUser } from "@/lib/auth";
+import { formatListingAvailability } from "@/lib/listingAvailability";
 
 type ListingPageProps = {
   params: Promise<{
@@ -389,6 +390,36 @@ export default async function PublicListingPage({
                       {formatGenderPreference(
                         listing.genderPreference
                       )}
+                    </p>
+                  </div>
+                </div>
+
+                {/* AVAILABILITY */}
+
+                <div
+                  className={`${
+                    listing.availabilityOption === "FULLY_BOOKED"
+                      ? "rounded-xl border border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/40"
+                      : cardClass
+                  } flex items-center gap-3 p-4`}
+                >
+                  <div className={iconContainerClass}>
+                    <Users size={19} className={iconClass} />
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className={labelClass}>Availability</p>
+                    <p
+                      className={`mt-1 font-semibold ${
+                        listing.availabilityOption === "FULLY_BOOKED"
+                          ? "text-red-700 dark:text-red-300"
+                          : "text-slate-900 dark:text-slate-100"
+                      }`}
+                    >
+                      {formatListingAvailability(
+                        listing.availabilityOption,
+                        listing.spacesAvailable
+                      ) ?? "Availability not provided"}
                     </p>
                   </div>
                 </div>

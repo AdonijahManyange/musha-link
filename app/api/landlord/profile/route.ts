@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 /* ============================================================
@@ -8,13 +8,13 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
-    const session = await auth();
+    const currentUser = await getCurrentUser();
 
     /*
      * We use the session email to find the Prisma user.
      * This keeps this route consistent with lib/auth.ts.
      */
-    const email = session?.user?.email;
+    const email = currentUser?.email;
 
     if (!email) {
       return NextResponse.json(
@@ -92,9 +92,9 @@ export async function PATCH(
   request: Request
 ) {
   try {
-    const session = await auth();
+    const currentUser = await getCurrentUser();
 
-    const email = session?.user?.email;
+    const email = currentUser?.email;
 
     if (!email) {
       return NextResponse.json(

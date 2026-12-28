@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { LISTING_AVAILABILITY_OPTIONS } from "@/lib/listingAvailability";
 
 // ============================================================
 // TYPES
@@ -114,6 +115,8 @@ export default function NewListingPage() {
   const [propertyType, setPropertyType] = useState("");
   const [roomType, setRoomType] = useState("");
   const [genderPreference, setGenderPreference] = useState("");
+  const [availabilityOption, setAvailabilityOption] = useState("");
+  const [spacesAvailable, setSpacesAvailable] = useState("");
 
   // PRICING
   const [depositRequired, setDepositRequired] = useState("");
@@ -288,6 +291,9 @@ export default function NewListingPage() {
           propertyType: propertyType || null,
           roomType: roomType || null,
           genderPreference: genderPreference || null,
+          availabilityOption: availabilityOption || null,
+          spacesAvailable:
+            spacesAvailable === "" ? null : Number(spacesAvailable),
 
           depositRequired:
             depositRequired === "yes"
@@ -390,6 +396,11 @@ export default function NewListingPage() {
           propertyType,
           roomType,
           genderPreference,
+          availabilityOption,
+          spacesAvailable:
+            availabilityOption === "FULLY_BOOKED"
+              ? 0
+              : Number(spacesAvailable),
           description,
           amenities,
           bathrooms,
@@ -614,6 +625,60 @@ export default function NewListingPage() {
                     >
                       <option value="Zimbabwe">Zimbabwe</option>
                     </select>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label className={labelClass}>
+                      Availability
+                      <RequiredMark />
+                    </label>
+
+                    <select
+                      value={availabilityOption}
+                      onChange={(e) => {
+                        const option = e.target.value;
+                        setAvailabilityOption(option);
+                        setSpacesAvailable(
+                          option === "FULLY_BOOKED" ? "0" : ""
+                        );
+                      }}
+                      required
+                      className={inputClass}
+                    >
+                      <option value="">Select availability</option>
+                      {LISTING_AVAILABILITY_OPTIONS.map((option) => (
+                        <option key={option.value} value={option.value}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>
+                      Spaces Available
+                      {availabilityOption !== "FULLY_BOOKED" && (
+                        <RequiredMark />
+                      )}
+                    </label>
+
+                    <input
+                      type="number"
+                      value={spacesAvailable}
+                      onChange={(e) => setSpacesAvailable(e.target.value)}
+                      min={availabilityOption === "FULLY_BOOKED" ? "0" : "1"}
+                      step="1"
+                      required={availabilityOption !== "FULLY_BOOKED"}
+                      disabled={availabilityOption === "FULLY_BOOKED"}
+                      placeholder="Enter the number of spaces"
+                      className={`${inputClass} disabled:cursor-not-allowed disabled:bg-slate-100 dark:disabled:bg-slate-900`}
+                    />
+
+                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                      Fully booked listings stay visible to students.
+                    </p>
                   </div>
                 </div>
               </div>

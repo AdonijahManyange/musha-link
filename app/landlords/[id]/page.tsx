@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import ContactLandlordButton from "@/components/ContactLandlordButton";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 type LandlordPageProps = {
@@ -27,8 +27,8 @@ export default async function LandlordProfilePage({
   searchParams,
 }: LandlordPageProps) {
   const [{ id }, { fromListing }] = await Promise.all([params, searchParams]);
-  const session = await auth();
-  if (!session?.user) {
+  const user = await getCurrentUser();
+  if (!user) {
     const callbackUrl = `/landlords/${encodeURIComponent(id)}${fromListing ? `?fromListing=${encodeURIComponent(fromListing)}` : ""}`;
     redirect(`/auth/signup?callbackUrl=${encodeURIComponent(callbackUrl)}`);
   }

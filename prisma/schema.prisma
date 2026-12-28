@@ -16,6 +16,9 @@ model User {
   password              String?
   role                  Role                   @default(STUDENT)
   verified              Boolean                @default(false)
+  accountStatus         AccountStatus          @default(ACTIVE)
+  suspendedAt           DateTime?
+  suspensionReason      String?
   createdAt             DateTime               @default(now())
   updatedAt             DateTime               @updatedAt
   landlordProfile       LandlordProfile?
@@ -35,8 +38,10 @@ model User {
 
   pushSubscriptions PushSubscription[]
 
-  studentViewingRequests  ViewingRequest[] @relation("StudentViewingRequests")
-  landlordViewingRequests ViewingRequest[] @relation("LandlordViewingRequests")
+  studentViewingRequests   ViewingRequest[]   @relation("StudentViewingRequests")
+  landlordViewingRequests  ViewingRequest[]   @relation("LandlordViewingRequests")
+  accountStatusEvents      UserAccountEvent[] @relation("AccountStatusSubject")
+  adminAccountStatusEvents UserAccountEvent[] @relation("AccountStatusAdmin")
 }
 
 model LandlordProfile {
@@ -181,6 +186,8 @@ model Listing {
   monthlyRent            Int
   roomType               RoomType
   genderPreference       GenderPreference
+  availabilityOption    ListingAvailabilityOption?
+  spacesAvailable       Int?
   isActive               Boolean              @default(true)
   city                   String
   country                String
@@ -234,6 +241,15 @@ enum ListingAnalyticsEventType {
   VIEW
   ENQUIRY
   VIEWING_REQUEST
+}
+
+enum ListingAvailabilityOption {
+  MALE_SHARING
+  FEMALE_SHARING
+  MALE_FEMALE_SHARING
+  MALE_SINGLE
+  FEMALE_SINGLE
+  FULLY_BOOKED
 }
 
 enum StudentGenderForAnalytics {
@@ -423,10 +439,35 @@ model ViewingRequest {
   @@index([createdAt])
 }
 
+model UserAccountEvent {
+  id                 String              @id @default(cuid())
+  userId             String
+  adminId            String
+  action             AccountStatusAction
+  reason             String
+  affectedListingIds String[]            @default([])
+  createdAt          DateTime            @default(now())
+  user               User                @relation("AccountStatusSubject", fields: [userId], references: [id], onDelete: Cascade)
+  admin              User                @relation("AccountStatusAdmin", fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([adminId, createdAt])
+}
+
 enum Role {
   STUDENT
   LANDLORD
   ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum AccountStatusAction {
+  SUSPEND
+  REACTIVATE
 }
 
 enum VerificationDocumentType {

@@ -5,20 +5,30 @@ import { prisma } from "@/lib/prisma";
 export default async function AdminDashboard() {
   const admin = await requireAdmin();
 
-  const pendingVerificationCount =
-    await prisma.landlordVerification.count({
+  const [
+    pendingVerificationCount,
+    pendingStudentCardCount,
+    userCount,
+  ] = await Promise.all([
+    prisma.landlordVerification.count({
       where: {
         status: "PENDING",
       },
-    });
-
-  const pendingStudentCardCount =
-    await prisma.studentVerification.count({
+    }),
+    prisma.studentVerification.count({
       where: {
         status: "PENDING",
         method: "STUDENT_CARD",
       },
-    });
+    }),
+    prisma.user.count({
+      where: {
+        role: {
+          in: ["STUDENT", "LANDLORD"],
+        },
+      },
+    }),
+  ]);
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
@@ -150,14 +160,17 @@ export default async function AdminDashboard() {
             </div>
 
             {/* Users */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Link
+              href="/dashboard/admin/users"
+              className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2"
+            >
               <div className="flex items-start justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-xl">
                   👥
                 </div>
 
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500">
-                  Coming soon
+                <span className="text-xl text-slate-300 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-blue">
+                  →
                 </span>
               </div>
 
@@ -171,7 +184,21 @@ export default async function AdminDashboard() {
                   MushaLink.
                 </p>
               </div>
-            </div>
+
+              <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-5">
+                <div>
+                  <p className="text-3xl font-bold text-slate-900">
+                    {userCount}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    student and landlord accounts
+                  </p>
+                </div>
+                <span className="text-sm font-semibold text-brand-blue">
+                  Manage users →
+                </span>
+              </div>
+            </Link>
 
           </div>
         </section>

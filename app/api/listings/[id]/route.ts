@@ -10,6 +10,7 @@ import {
   WaterSource,
 } from "@/generated/prisma";
 import { getCurrentUser } from "@/lib/auth";
+import { normalizeListingAvailability } from "@/lib/listingAvailability";
 
 type RouteContext = {
   params: Promise<{
@@ -162,6 +163,8 @@ export async function PUT(
 
       roomType,
       genderPreference,
+      availabilityOption,
+      spacesAvailable,
       universityId,
       description,
       amenities,
@@ -190,6 +193,18 @@ export async function PUT(
           error:
             "Please complete all required listing fields.",
         },
+        { status: 400 }
+      );
+    }
+
+    const normalizedAvailability = normalizeListingAvailability(
+      availabilityOption,
+      spacesAvailable
+    );
+
+    if (!normalizedAvailability.valid) {
+      return NextResponse.json(
+        { error: normalizedAvailability.error },
         { status: 400 }
       );
     }
@@ -422,6 +437,12 @@ export async function PUT(
           roomType,
 
           genderPreference,
+
+          availabilityOption:
+            normalizedAvailability.availabilityOption,
+
+          spacesAvailable:
+            normalizedAvailability.spacesAvailable,
 
           // ----------------------------------------------------
           // University

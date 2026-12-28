@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createClient } from "@supabase/supabase-js";
 
@@ -26,34 +26,11 @@ export async function POST(
   request: Request
 ) {
   try {
-    const session = await auth();
-
-    if (!session?.user?.id) {
+    const user = await getCurrentUser();
+    if (!user) {
       return NextResponse.json(
         { error: "Unauthorized" },
         { status: 401 }
-      );
-    }
-
-    /* --------------------------------------------------------
-       Find the actual Prisma user
-    -------------------------------------------------------- */
-
-    const user = await prisma.user.findUnique({
-      where: {
-        id: session.user.id,
-      },
-
-      select: {
-        id: true,
-        role: true,
-      },
-    });
-
-    if (!user) {
-      return NextResponse.json(
-        { error: "User not found." },
-        { status: 404 }
       );
     }
 

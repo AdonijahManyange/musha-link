@@ -12,6 +12,8 @@ type SavedListing = {
   suburb: string | null;
   city: string;
   roomType: string;
+  availabilityOption: string | null;
+  spacesAvailable: number | null;
   description: string;
   amenities: string[];
   university: {
@@ -119,6 +121,8 @@ export default function SavedListingsContent() {
                 suburb: listing.suburb ?? "",
                 city: listing.city,
                 roomType: listing.roomType,
+                availabilityOption: listing.availabilityOption,
+                spacesAvailable: listing.spacesAvailable,
                 price: listing.monthlyRent,
                 images:
                   listing.photos.length > 0

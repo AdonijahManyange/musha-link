@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import { LISTING_AVAILABILITY_OPTIONS } from "@/lib/listingAvailability";
 
 type University = {
   id: string;
@@ -34,6 +35,8 @@ type Listing = {
 
   roomType: string;
   genderPreference: string;
+  availabilityOption: string | null;
+  spacesAvailable: number | null;
   universityId: string;
   distanceToUniversityKm: number | null;
   description: string;
@@ -169,6 +172,8 @@ export default function EditListingPage() {
 
     roomType: "",
     genderPreference: "",
+    availabilityOption: "",
+    spacesAvailable: "",
     universityId: "",
     distanceToUniversityKm: "",
     description: "",
@@ -268,6 +273,12 @@ export default function EditListingPage() {
           genderPreference:
             loadedListing.genderPreference ||
             "",
+
+          availabilityOption:
+            loadedListing.availabilityOption || "",
+
+          spacesAvailable:
+            loadedListing.spacesAvailable?.toString() || "",
 
           universityId:
             loadedListing.universityId || "",
@@ -489,6 +500,16 @@ export default function EditListingPage() {
 
             genderPreference:
               formData.genderPreference,
+
+            availabilityOption:
+              formData.availabilityOption || null,
+
+            spacesAvailable:
+              formData.availabilityOption === "FULLY_BOOKED"
+                ? 0
+                : formData.spacesAvailable === ""
+                  ? null
+                  : Number(formData.spacesAvailable),
 
             universityId:
               formData.universityId,
@@ -1074,6 +1095,61 @@ export default function EditListingPage() {
                   Female
                 </option>
               </select>
+            </div>
+
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <div>
+                <label className="text-sm font-medium text-slate-700">
+                  Availability
+                </label>
+
+                <select
+                  value={formData.availabilityOption}
+                  onChange={(e) => {
+                    const option = e.target.value;
+                    handleChange("availabilityOption", option);
+                    handleChange(
+                      "spacesAvailable",
+                      option === "FULLY_BOOKED" ? "0" : ""
+                    );
+                  }}
+                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
+                >
+                  <option value="">Availability not provided</option>
+                  {LISTING_AVAILABILITY_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="text-sm font-medium text-slate-700">
+                  Spaces Available
+                </label>
+
+                <input
+                  type="number"
+                  min={
+                    formData.availabilityOption === "FULLY_BOOKED"
+                      ? "0"
+                      : "1"
+                  }
+                  step="1"
+                  value={formData.spacesAvailable}
+                  onChange={(e) =>
+                    handleChange("spacesAvailable", e.target.value)
+                  }
+                  disabled={
+                    formData.availabilityOption === "FULLY_BOOKED"
+                  }
+                  className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 disabled:cursor-not-allowed disabled:bg-slate-100"
+                />
+                <p className="mt-2 text-xs text-slate-500">
+                  Fully booked listings stay visible to students.
+                </p>
+              </div>
             </div>
 
           </section>

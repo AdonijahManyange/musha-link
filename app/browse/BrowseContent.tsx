@@ -37,6 +37,8 @@ type DatabaseListing = {
   propertyType: string;
   roomType: string;
   genderPreference: string;
+  availabilityOption: string | null;
+  spacesAvailable: number | null;
   description: string;
   amenities: string[];
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
@@ -291,6 +293,9 @@ export default function BrowseContent() {
           formatRoomType(
             listing.roomType
           ),
+
+        availabilityOption: listing.availabilityOption,
+        spacesAvailable: listing.spacesAvailable,
 
         price: listing.monthlyRent,
 

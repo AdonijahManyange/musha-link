@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -15,6 +15,18 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (
+      new URLSearchParams(window.location.search).get("error") ===
+      "account-suspended"
+    ) {
+      window.alert(
+        "This account is suspended. Contact MushaLink support if you believe this is a mistake."
+      );
+    }
+  }, []);
+
   async function handleSubmit(
   e: FormEvent<HTMLFormElement>
 ) {
@@ -30,6 +42,12 @@ export default function LoginPage() {
     });
 
     if (!result || result.error) {
+      if (result?.code === "account-suspended") {
+        alert(
+          "This account is suspended. Contact MushaLink support if you believe this is a mistake."
+        );
+        return;
+      }
       alert("Invalid email or password.");
       return;
     }
@@ -167,7 +185,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-8 text-center text-slate-600">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link
             href="/auth/signup"
             onClick={(event) => {

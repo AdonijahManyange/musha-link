@@ -19,6 +19,7 @@ export async function getCurrentUser() {
       email: true,
       role: true,
       verified: true,
+      accountStatus: true,
 
       studentProfile: {
         select: {
@@ -36,5 +37,5 @@ export async function getCurrentUser() {
     },
   });
 
-  return user;
+  return user?.accountStatus === "ACTIVE" ? user : null;
 }
