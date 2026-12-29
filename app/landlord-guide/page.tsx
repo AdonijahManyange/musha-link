@@ -43,9 +43,12 @@ export default function LandlordGuidePage() {
             <h2 id="guide-video-heading" className="sr-only">
               Landlord setup video
             </h2>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-xl dark:border-slate-800">
+            <div
+              className="mx-auto w-full overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-xl dark:border-slate-800"
+              style={{ maxWidth: "280px" }}
+            >
               <video
-                className="aspect-video w-full"
+                className="block aspect-[9/16] w-full object-cover"
                 controls
                 playsInline
                 preload="none"
